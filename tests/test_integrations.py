@@ -17,9 +17,9 @@ def test_home_page() -> None:
 
     assert response.status_code == 200
     assert "SQLite" in response.text
-    assert "Recent events" in response.text
-    assert "Create demo order" in response.text
-    assert "Slack notification summary" in response.text
+    assert "Recent payment events" in response.text
+    assert "Create order" in response.text
+    assert "Slack notification" in response.text
 
 
 def test_health_check() -> None:
