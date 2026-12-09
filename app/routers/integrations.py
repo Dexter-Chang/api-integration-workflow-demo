@@ -1,11 +1,16 @@
+import logging
+
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import PlainTextResponse
 
 from app.models import CreateOrderResponse, EventRecord, OrderRequest, RecentEventsResponse
-from app.services.ecpay_checkmac import verify_check_mac_value
+from app.services.ecpay_checkmac import generate_check_mac_value, verify_check_mac_value
 from app.services.processor import create_integration_event, get_event_status, handle_ecpay_return, list_recent_events
 
 router = APIRouter(prefix="/api/integrations", tags=["integrations"])
+logger = logging.getLogger("uvicorn.error")
+
+_MASKED_FIELDS = {"CustomField3"}
 
 
 @router.post("/orders", response_model=CreateOrderResponse)
@@ -18,6 +23,18 @@ async def ecpay_return_callback(request: Request) -> PlainTextResponse:
     form = await request.form()
     form_data = {key: str(value) for key, value in form.items()}
     if not verify_check_mac_value(form_data):
+        safe_fields = {
+            key: ("***" if key in _MASKED_FIELDS else value)
+            for key, value in sorted(form_data.items())
+            if key != "CheckMacValue"
+        }
+        logger.warning(
+            "ECPay callback CheckMacValue mismatch: provided=%s expected=%s content_type=%s fields=%r",
+            form_data.get("CheckMacValue", ""),
+            generate_check_mac_value(form_data),
+            request.headers.get("content-type", ""),
+            safe_fields,
+        )
         return PlainTextResponse("0|CheckMacValue Error", status_code=400)
 
     handle_ecpay_return(form_data)
