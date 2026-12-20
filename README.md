@@ -1,31 +1,41 @@
-# API Integration Workflow Demo
+繁體中文 | [English](README.en.md)
 
-A compact portfolio demo that shows how I build backend workflows for API integrations, payment callbacks, status tracking, and notifications.
+# API 串接工作流程 Demo
 
-**Live Demo:** [Demo URL](https://api-integration-workflow-demo.whotiger.com/)
+收到付款回呼後自動更新訂單狀態，並用 Slack 通知團隊，不用人工盯單。
 
-> This repository is published for portfolio review and client evaluation.
-> It is a demo, not a full production package.
-> Production deployment, hardening, and client-specific implementation are provided as paid work.
+這是一個精簡的作品集 demo，展示我怎麼建置 API 串接、付款回呼、狀態追蹤與通知的後端流程。
 
+**線上 Demo：** [Demo 網址](https://api-integration-workflow-demo.whotiger.com/)
 
-![Demo Preview](docs/demo-preview.gif)
+> 這個 repo 公開是為了作品展示與客戶評估。
+> 它是 demo，不是完整的正式版套件。
+> 正式環境部署、安全強化與依客戶需求客製的實作，以付費案件提供。
 
-## What This Demo Shows
+![Demo 預覽](docs/demo-preview.gif)
 
-- API integration workflow design
-- Payment callback handling
-- Status tracking logic
-- Slack notification flow
-- A working backend demo clients can review
+## 這個 Demo 展示什麼
 
-## Typical Client Use Cases
+- API 串接流程設計
+- 付款回呼處理
+- 狀態追蹤邏輯
+- Slack 通知流程
+- 一個客戶可以實際操作檢視的後端 demo
 
-- Payment or checkout workflow demo
-- Third-party callback / webhook integration
-- Order or status synchronization flow
-- Internal notification workflow after a successful event
+## 運作方式
 
-## Commercial Work
+1. 透過 API 送進訂單，開啟綠界測試環境（stage）的結帳流程。
+2. 綠界送來付款回呼，系統驗證它的 CheckMacValue 簽章。
+3. 事件與狀態存進 SQLite，付款狀態頁重新整理後仍然正確。
+4. 確認付款後，可選擇發送 Slack 通知。
 
-If you need a production-ready version, custom business rules, or deployment support, I provide that separately as paid client work.
+## 常見的客戶使用情境
+
+- 付款或結帳流程 demo
+- 第三方回呼／webhook 串接
+- 訂單或狀態同步流程
+- 事件成功後的內部通知流程
+
+## 商業合作
+
+如果你需要可上線的正式版本、客製商業規則或部署協助，我另外以付費案件提供。
